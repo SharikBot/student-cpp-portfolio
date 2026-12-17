@@ -1,0 +1,10 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{title}}</title>
+<style>body{max-width:820px;margin:6vh auto;padding:18px;background:#edf3f7;color:#152f4c;font:17px/1.6 system-ui}a{color:#10665d;margin-right:12px}article{background:white;border-radius:12px;padding:20px;margin:12px 0}button,input,textarea,select{font:inherit;padding:6px;max-width:95%}button{background:#176256;color:white;border:0;border-radius:6px;cursor:pointer}form{display:inline}.errorlist{color:#902833}</style>
+<nav><a href="/">Главная</a><a href="/books/">Книги</a><a href="/courses/">Курсы</a><a href="/profile/">Кабинет</a><a href="/club/">Клуб</a>
+{% if user.is_authenticated %}<form action="/logout/" method="post">{% csrf_token %}<button>Выйти</button></form>{% else %}<a href="/login/">Войти</a>{% endif %}</nav>
+<h1>{{title}}</h1>
+{% if form %}<article>{{error}}<form method="post">{% csrf_token %}{{form.as_p}}<button>{% if title == 'Вход' %}Войти{% else %}Сохранить{% endif %}</button></form></article>{% endif %}
+{% if title == 'Расписание' %}{% for l in lessons %}<article>{{l.start}} · {{l.title}} · {{l.room}}</article>{% empty %}Занятий пока нет.{% endfor %}{% endif %}
+{% if title == 'Мини-библиотека' %}<a href="/books/add/">Добавить книгу</a>{% for b in books %}<article>{{b.title}} · {{b.author.name}} · {{b.year}}</article>{% empty %}Книг пока нет.{% endfor %}{% endif %}
+{% if title == 'Каталог курсов' %}<a href="/courses/add/">Новый курс</a>{% for c in courses %}<article><b>{{c.title}}</b> · Мест {{c.seats}}<p>{{c.description}}</p>
+<a href="/courses/{{c.pk}}/edit/">Изменить</a>{% if user.is_authenticated %}<form method="post" action="/courses/{{c.pk}}/delete/">{% csrf_token %}<button>Удалить</button></form>{% endif %}</article>{% empty %}Курсов пока нет.{% endfor %}{% endif %}</html>

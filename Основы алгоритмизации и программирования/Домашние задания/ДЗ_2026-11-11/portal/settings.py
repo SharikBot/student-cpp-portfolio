@@ -1,0 +1,16 @@
+from pathlib import Path
+import os,secrets
+BASE_DIR=Path(__file__).resolve().parent.parent
+SECRET_KEY=os.getenv('DJANGO_SECRET') or secrets.token_hex(40)
+DEBUG=False
+ALLOWED_HOSTS=['localhost','127.0.0.1','testserver']
+INSTALLED_APPS=['django.contrib.'+s for s in ['admin','auth','contenttypes','sessions','messages','staticfiles']]+['portal']
+MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware']
+ROOT_URLCONF='portal.urls'
+TEMPLATES=[{'BACKEND':'django.template.backends.django.DjangoTemplates','APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
+DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':os.getenv('DB_PATH',BASE_DIR/'db.sqlite3')}}
+STATIC_URL='/static/'
+LANGUAGE_CODE='ru'
+LOGIN_URL='/login/'
+TIME_ZONE='Asia/Irkutsk'
+DEFAULT_AUTO_FIELD='django.db.models.BigAutoField'
