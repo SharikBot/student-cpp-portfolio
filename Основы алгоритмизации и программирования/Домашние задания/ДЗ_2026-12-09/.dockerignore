@@ -1,0 +1,4 @@
+*.sqlite3
+.git
+.env
+.venv
