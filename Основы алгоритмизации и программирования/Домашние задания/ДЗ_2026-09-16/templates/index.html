@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="/weather"><input name="city" required placeholder="Город"><button>Узнать погоду</button></form>{{error}}{% if w %}<article>{{c.name}}, {{c.country}} · {{time}}<h2>{{w.temperature_2m}} °C</h2>Ветер {{w.wind_speed_10m}} км/ч · Влажность {{w.relative_humidity_2m}}%</article>{% endif %}
+{% endblock %}

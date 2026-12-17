@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+{% for name,g in goods.items() %}<article>{{g[1]}} · {{name}} · {{g[0]}} ₽ <form method="post"><input type="hidden" name="name" value="{{name}}"><button name="action" value="add">Добавить в корзину</button></form></article>{% endfor %}
+<h2>Корзина</h2>{% for name,q in cart.items() %}<p>{{name}} × {{q}} = {{q*goods[name][0]}} ₽ <form method="post"><input type="hidden" name="name" value="{{name}}"><button name="action" value="remove">Удалить</button></form></p>{% else %}Здесь пока пусто. Выберите что-нибудь к чаю!{% endfor %}
+<p>Товаров {{count}} · Позиций {{cart|length}} · Итого {{total}} ₽</p><form method="post" onsubmit="return confirm('Очистить корзину?')"><button name="action" value="clear">Очистить</button></form>
+{% endblock %}

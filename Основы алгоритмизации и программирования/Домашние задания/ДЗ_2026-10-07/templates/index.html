@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<button onclick="document.body.classList.toggle('light');localStorage.light=document.body.className">Сменить тему</button><script>document.body.className=localStorage.light||''</script>
+<p>Выполнено {{groups['Выполненные']|length}} из {{total}}</p>
+<form method="post">{{form.hidden_tag()}}{% for f in [form.title,form.description,form.priority,form.deadline] %}<div>{{f.label}} {{f()}} {{f.errors|join(', ')}}</div>{% endfor %}<button>Сохранить</button></form> <a href="/">Отмена</a>
+{% for key,rows in groups.items() %}<h3>{{key}}</h3>{% for t in rows %}<article class="{% if key=='Сегодня' %}warning{% elif key=='Просроченные' %}critical{% endif %}"><b>{{t.title}}</b> · {{t.deadline.strftime('%d.%m %H:%M')}} · {{t.priority}}<p>{{t.description}}</p><a href="/edit/{{t.id}}">Изменить</a><form method="post" action="/change/{{t.id}}">{{form.hidden_tag()}}<button name="action" value="toggle">{{'Вернуть' if t.is_done else '✓ Готово'}}</button><button name="action" value="delete">Удалить</button></form></article>{% endfor %}{% endfor %}
+{% endblock %}
